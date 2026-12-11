@@ -10,6 +10,10 @@ Els noms de classe (`src-components-Project----Project-module---wrap---h6rD-`, e
 
 **08-07-2026 (commit `214cc84`): runtime React/Gatsby eliminat.** La hidratació React reconstruïa l'arbre d'imatges al muntar i trencava `loading="lazy"` natiu (les ~140 imatges es carregaven totes de cop). S'han tret els 5 `<script src>` de bundles + webpack manifest + neteja de Service Worker. L'HTML SSR ja era correcte i ara es queda intacte.
 
+**11-12-2026: la 404 també.** `404.html` i la seva còpia `404/index.html` (servida a `/404/`) encara carregava els bundles de Gatsby (que registraven `sw.js` i hi posaven l'any amb React). S'han tret el carregador, el webpack manifest i els `preload`, i porta la mateixa neteja de Service Worker que `index.html`. Els fitxers de Gatsby de l'arrel (`app-*.js`, `commons-*.js`, `component---*.js`, `path---*.js`, `sw.js`, `chunk-manifest.json`, `stats.json`, `offline-plugin-app-shell-fallback/`) només els cita `offline-plugin-app-shell-fallback/index.html` (pàgina del mateix Service Worker), però no s'han esborrat.
+
+**404 a producció (comprovat 11-12-2026):** nginx no té `error_page` per a l'editorial; una URL inexistent mostra la pàgina en blanc de nginx («404 Not Found») i `404.html` només es veu si s'hi va directament (`/404/` respon 200). Arreglar-ho és una línia a la configuració nginx del site a Forge (`error_page 404 /404.html;`), que porta el Víctor; Xavier decideix no demanar-ho sol (11-12-2026): s'aprofita la propera vegada que el Víctor toqui el servidor.
+
 Tota la interacció (dropdown de nav, panell "About", slider, títol/descripció dinàmics) és **vanilla JS inline dins `index.html`** — no hi ha component React actiu.
 
 **Fitxers `.js` orfes al root** (`app-*.js`, `commons-*.js`, `component---*.js`, `path---*.js`, inclòs `path---index-ad73836a3e08efd572fa.js`) — **ja no es carreguen enlloc**. Continuen físicament al repo però no els edita ningú: qualsevol canvi allà no té efecte al lloc en producció.
