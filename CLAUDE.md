@@ -18,6 +18,8 @@ Tota la interacció (dropdown de nav, panell "About", slider, títol/descripció
 
 **Fitxers `.js` orfes al root** (`app-*.js`, `commons-*.js`, `component---*.js`, `path---*.js`, inclòs `path---index-ad73836a3e08efd572fa.js`) — **ja no es carreguen enlloc**. Continuen físicament al repo però no els edita ningú: qualsevol canvi allà no té efecte al lloc en producció.
 
+**13-12-2026: fora Google Analytics; Fathom és l'única analítica (Xavier).** Tret el GA4 (`G-0MEKGX4FXG`) d'`index.html` i el Universal Analytics de l'època de Gatsby (`UA-16326598-2`) de `404.html`, `404/index.html` i `offline-plugin-app-shell-fallback/index.html`. No s'hi torna a posar: deixa galetes, i la política de privacitat de domo-a.com, que cobreix els dos webs, diu que no se'n desa cap. Els clics als enllaços `mailto:` d'`index.html` s'envien a Fathom com a esdeveniment (`correu projectes`, `correu feina`, `correu practiques`, `correu altres`), amb els mateixos noms que `contact-events-*.js` de domo-a.com i mai amb l'adreça. Els noms no es poden canviar al tauler de Fathom. Cap script nou pot desar res al navegador.
+
 ## Arquitectura d'imatges
 
 Cada imatge existeix en 5 mides: 275, 550, 1100, 1650, 2200px.
